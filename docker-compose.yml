@@ -1,0 +1,13 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Cinema_Dev_2026!"
+      MSSQL_MEMORY_LIMIT_MB: "1024"
+    ports:
+      - "1433:1433"
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"

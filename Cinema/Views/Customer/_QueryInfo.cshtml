@@ -1,0 +1,15 @@
+@model Cinema.Models.QueryInfo
+
+<div class="card mt-4">
+    <div class="card-header">
+        SQL généré — méthode <strong>@Model.Method</strong>
+        @if (Model.Method == "Include")
+        {
+            <span class="ms-2">(AsNoTracking : @(Model.NoTracking ? "oui" : "non"))</span>
+        }
+    </div>
+    <div class="card-body">
+        <pre class="mb-2"><code>@Model.Sql</code></pre>
+        <div>Entités suivies par le ChangeTracker après la requête : <strong>@Model.TrackedEntities</strong></div>
+    </div>
+</div>

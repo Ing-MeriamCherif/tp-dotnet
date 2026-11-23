@@ -1,0 +1,61 @@
+using Cinema.Data;
+using Cinema.Services;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.Extensions.Options;
+using MongoDB.Driver;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddControllersWithViews(options =>
+{
+    var m = options.ModelBindingMessageProvider;
+    m.SetValueMustNotBeNullAccessor(_ => "Ce champ est obligatoire.");
+    m.SetAttemptedValueIsInvalidAccessor((value, field) => $"La valeur « {value} » n'est pas valide pour le champ {field}.");
+    m.SetValueIsInvalidAccessor(value => $"La valeur « {value} » n'est pas valide.");
+    m.SetMissingBindRequiredValueAccessor(field => $"Le champ {field} est obligatoire.");
+    m.SetNonPropertyValueMustBeANumberAccessor(() => "Ce champ doit être un nombre.");
+    m.SetValueMustBeANumberAccessor(field => $"Le champ {field} doit être un nombre.");
+});
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddDbContext<RentalDbContext>(options =>
+{
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection2"));
+
+    if (builder.Environment.IsDevelopment())
+        options.LogTo(Console.WriteLine, new[] { RelationalEventId.CommandExecuted });
+});
+
+builder.Services.Configure<MongoDbSettings>(builder.Configuration.GetSection("MongoDb"));
+builder.Services.AddSingleton<IMongoClient>(sp =>
+    new MongoClient(sp.GetRequiredService<IOptions<MongoDbSettings>>().Value.ConnectionString));
+builder.Services.AddSingleton<ReviewService>();
+
+builder.Services.AddScoped<RentalService>();
+
+var app = builder.Build();
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseRouting();
+
+app.UseAuthorization();
+
+app.MapStaticAssets();
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}")
+    .WithStaticAssets();
+
+app.Run();

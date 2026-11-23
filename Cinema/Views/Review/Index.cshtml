@@ -1,0 +1,45 @@
+@model List<Cinema.Models.Review>
+@{
+    ViewData["Title"] = "Avis";
+    var movies = (List<Cinema.Models.Movie>)ViewData["Movies"]!;
+    var movie = ViewData["Movie"] as Cinema.Models.Movie;
+    var avg = ViewData["Average"] as double?;
+}
+
+<h1>Avis clients <small class="text-muted">(MongoDB)</small></h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="movieId" class="form-select" onchange="this.form.submit()">
+            <option value="">-- Choisir un film --</option>
+            @foreach (var m in movies)
+            {
+                <option value="@m.Id" selected="@(movie?.Id == m.Id)">@m.Name</option>
+            }
+        </select>
+    </div>
+</form>
+
+@if (movie is not null)
+{
+    <h3>@movie.Name @(avg is null ? "" : $"— {avg:0.0}/5")</h3>
+
+    <form asp-action="Create" class="row g-2 mb-4">
+        <input type="hidden" name="movieId" value="@movie.Id" />
+        <div class="col-md-2"><input name="author" class="form-control" placeholder="Auteur" /></div>
+        <div class="col-md-1"><input name="rating" type="number" min="1" max="5" value="5" class="form-control" /></div>
+        <div class="col-md-4"><input name="comment" class="form-control" placeholder="Commentaire (facultatif)" /></div>
+        <div class="col-md-3"><input name="tags" class="form-control" placeholder="Étiquettes, séparées, par des virgules" /></div>
+        <div class="col-md-2"><button class="btn btn-primary">Publier</button></div>
+    </form>
+
+    @foreach (var r in Model)
+    {
+        <div class="border rounded p-2 mb-2">
+            <strong>@r.Author</strong> — @r.Rating/5
+            @if (r.Comment is not null) { <div>@r.Comment</div> }
+            @foreach (var t in r.Tags) { <span class="badge bg-secondary me-1">@t</span> }
+            <div class="small text-muted">_id = @r.Id</div>
+        </div>
+    }
+}
