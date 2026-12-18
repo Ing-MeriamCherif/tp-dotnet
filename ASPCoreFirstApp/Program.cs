@@ -19,7 +19,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "moviesByRelease",
-    pattern: "movie/released/{year}/{month?}",
+    pattern: "movie/released/{year:int:length(4)}/{month:int:range(1,12)?}",
     defaults: new { controller = "Movie", action = "ByRelease" });
 
 app.MapControllerRoute(

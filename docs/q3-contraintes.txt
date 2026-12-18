@@ -1,0 +1,10 @@
+Route conventionnelle : movie/released/{year:int:length(4)}/{month:int:range(1,12)?}
+GET /Movie/released/2020/03        -> HTTP 200 : Films sortis en 3/2020
+GET /Movie/released/2020           -> HTTP 200 : Films sortis en 2020
+GET /Movie/released/2020/12        -> HTTP 200 : Films sortis en 12/2020
+GET /Movie/released/2020/13        -> HTTP 404
+GET /Movie/released/2020/0         -> HTTP 404
+GET /Movie/released/20/03          -> HTTP 404
+GET /Movie/released/20201/03       -> HTTP 404
+GET /Movie/released/abcd/03        -> HTTP 404
+GET /Movie/released/2020/ab        -> HTTP 404
