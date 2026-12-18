@@ -6,7 +6,7 @@ les réservations sont des listes statiques en mémoire (`Data/CinemaData.cs`).
 ## Lancer le projet
 
 ```bash
-cd ASPCoreFirstApp
+cd tp1/ASPCoreFirstApp
 dotnet run
 ```
 
