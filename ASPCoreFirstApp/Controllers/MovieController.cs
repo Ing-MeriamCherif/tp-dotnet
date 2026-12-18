@@ -22,8 +22,10 @@ public class MovieController : Controller
         return Content("Test Id " + id);
     }
 
-    public IActionResult ByRelease(int year, int month)
+    public IActionResult ByRelease(int year, int? month)
     {
+        if (month is null)
+            return Content("Films sortis en " + year);
         return Content("Films sortis en " + month + "/" + year);
     }
 }
