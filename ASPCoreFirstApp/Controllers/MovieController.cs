@@ -5,6 +5,8 @@ namespace ASPCoreFirstApp.Controllers;
 
 public class MovieController : Controller
 {
+    [HttpGet("movie")]
+    [HttpGet("movie/index")]
     public IActionResult Index()
     {
         Movie movie = new Movie { Id = 1, Name = "Movie 1" };
@@ -17,11 +19,13 @@ public class MovieController : Controller
         return View(movies);
     }
 
+    [HttpGet("movie/edit/{id:int}")]
     public IActionResult Edit(int id)
     {
         return Content("Test Id " + id);
     }
 
+    [HttpGet("movie/released/{year:int:length(4)}/{month:int:range(1,12)?}")]
     public IActionResult ByRelease(int year, int? month)
     {
         if (month is null)

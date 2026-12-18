@@ -18,11 +18,6 @@ app.UseAuthorization();
 app.MapStaticAssets();
 
 app.MapControllerRoute(
-    name: "moviesByRelease",
-    pattern: "movie/released/{year:int:length(4)}/{month:int:range(1,12)?}",
-    defaults: new { controller = "Movie", action = "ByRelease" });
-
-app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
