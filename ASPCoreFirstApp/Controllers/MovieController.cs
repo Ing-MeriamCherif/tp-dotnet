@@ -1,4 +1,5 @@
-using ASPCoreFirstApp.Models;
+using ASPCoreFirstApp.Data;
+using ASPCoreFirstApp.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ASPCoreFirstApp.Controllers;
@@ -9,14 +10,31 @@ public class MovieController : Controller
     [HttpGet("movie/index")]
     public IActionResult Index()
     {
-        Movie movie = new Movie { Id = 1, Name = "Movie 1" };
-        List<Movie> movies = new List<Movie>()
+        return View(CinemaData.Movies);
+    }
+
+    [HttpGet("movie/details/{id:int}")]
+    public IActionResult Details(int id)
+    {
+        var movie = CinemaData.Movies.FirstOrDefault(m => m.Id == id);
+        if (movie is null)
+            return NotFound();
+        return View(movie);
+    }
+
+    [HttpGet("movie/{id:int}/customers")]
+    public IActionResult MovieCustomers(int id)
+    {
+        var movie = CinemaData.Movies.FirstOrDefault(m => m.Id == id);
+        if (movie is null)
+            return NotFound();
+
+        var viewModel = new MovieCustomerViewModel
         {
-            new Movie { Id = 2, Name = "Movie 2" },
-            new Movie { Id = 3, Name = "Movie 3" },
-            new Movie { Id = 4, Name = "Movie 4" },
+            Movie = movie,
+            Customers = CinemaData.CustomersWhoReserved(id),
         };
-        return View(movies);
+        return View(viewModel);
     }
 
     [HttpGet("movie/edit/{id:int}")]
