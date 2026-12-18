@@ -1,0 +1,62 @@
+@model IEnumerable<ASPCoreFirstApp.Models.Movie>
+@{
+    ViewData["Title"] = "Liste des Films";
+}
+
+<style>
+    .movies {
+        width: 70%;
+        margin: 30px auto;
+    }
+    .movies h2 {
+        margin-bottom: 20px;
+    }
+    .movies table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .movies th, .movies td {
+        padding: 14px 18px;
+        text-align: left;
+        vertical-align: middle;
+    }
+    .movies thead th {
+        border-bottom: 2px solid #dee2e6;
+    }
+    .movies tbody tr:nth-child(odd) {
+        background-color: #f2f2f2;
+    }
+    .movies tbody tr:hover {
+        background-color: #e6f0ff;
+    }
+    .movies img {
+        width: 50px;
+        height: 75px;
+        object-fit: cover;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+</style>
+
+<div class="movies">
+    <h2>Liste des Films</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Image</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var movie in Model)
+            {
+                <tr>
+                    <td>@movie.Id</td>
+                    <td><a href="/movie/details/@movie.Id">@movie.Name</a></td>
+                    <td><img src="@movie.ImageUrl" alt="@movie.Name" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

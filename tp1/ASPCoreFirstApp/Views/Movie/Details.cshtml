@@ -1,0 +1,51 @@
+@model ASPCoreFirstApp.Models.Movie
+@{
+    ViewData["Title"] = "Détails du Film";
+}
+
+<style>
+    .movie-details {
+        width: 60%;
+        margin: 30px auto;
+    }
+    .movie-details .content {
+        display: flex;
+        align-items: flex-start;
+        gap: 30px;
+    }
+    .movie-details img {
+        width: 180px;
+        height: 270px;
+        object-fit: cover;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+    }
+    .movie-details .card-info {
+        flex: 1;
+        padding: 16px 20px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .movie-details .card-info p {
+        margin: 6px 0;
+    }
+    .movie-details .links {
+        margin-top: 20px;
+    }
+</style>
+
+<div class="movie-details">
+    <h2>Détails du Film</h2>
+    <div class="content">
+        <img src="@Model.ImageUrl" alt="@Model.Name" />
+        <div class="card-info">
+            <p><strong>ID:</strong> @Model.Id</p>
+            <p><strong>Nom:</strong> @Model.Name</p>
+        </div>
+    </div>
+    <div class="links">
+        <a href="/movie/@Model.Id/customers">Clients ayant réservé ce film</a> |
+        <a href="/movie">Retour à la liste</a>
+    </div>
+</div>

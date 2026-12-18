@@ -1,0 +1,16 @@
+Q6 : CustomerDetails(int id)
+GET /Customer/CustomerDetails/1    -> HTTP 200 : Amira Ben Salah
+GET /Customer/CustomerDetails/2    -> HTTP 200 : Youssef Trabelsi
+GET /Customer/CustomerDetails/99   -> HTTP 200 : Client introuvable
+
+Paramètre d'URL vers l'action Edit
+GET /movie/edit/1                  -> HTTP 200 : Test Id 1
+GET /movie/edit/42                 -> HTTP 200 : Test Id 42
+GET /movie/edit/abc                -> HTTP 404
+
+Q5 et Q7 : pages Razor
+GET /movie                         -> HTTP 200 (page HTML)
+GET /movie/details/1               -> HTTP 200 (page HTML)
+GET /movie/details/99              -> HTTP 404
+GET /movie/1/customers             -> HTTP 200 (page HTML)
+GET /movie/99/customers            -> HTTP 404

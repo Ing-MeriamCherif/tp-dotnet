@@ -1,0 +1,22 @@
+Essai A : routes par attributs sur MovieController, Program.cs avec seulement app.MapControllerRoute("default", ...) (pas de MapControllers)
+GET /                              -> HTTP 200 (page HTML)
+GET /Movie                         -> HTTP 200 (page HTML)
+GET /Movie/Index                   -> HTTP 200 (page HTML)
+GET /Movie/Edit/1                  -> HTTP 200 : Test Id 1
+GET /Movie/Edit/abc                -> HTTP 404
+GET /Movie/released/2020/03        -> HTTP 200 : Films sortis en 3/2020
+GET /Movie/released/2020           -> HTTP 200 : Films sortis en 2020
+GET /Movie/released/2020/13        -> HTTP 404
+GET /Movie/ByRelease?year=2020     -> HTTP 404
+
+Essai B : seulement app.MapControllers() (route conventionnelle supprimée)
+GET /                              -> HTTP 404
+GET /Movie                         -> HTTP 200 (page HTML)
+GET /Movie/Index                   -> HTTP 200 (page HTML)
+GET /Movie/Edit/1                  -> HTTP 200 : Test Id 1
+GET /Movie/Edit/abc                -> HTTP 404
+GET /Movie/released/2020/03        -> HTTP 200 : Films sortis en 3/2020
+GET /Movie/released/2020           -> HTTP 200 : Films sortis en 2020
+GET /Movie/released/2020/13        -> HTTP 404
+GET /Movie/ByRelease?year=2020     -> HTTP 404
+GET /Home/Privacy                  -> HTTP 404
