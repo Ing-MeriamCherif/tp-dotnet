@@ -21,4 +21,9 @@ public class MovieController : Controller
     {
         return Content("Test Id " + id);
     }
+
+    public IActionResult ByRelease(int year, int month)
+    {
+        return Content("Films sortis en " + month + "/" + year);
+    }
 }
